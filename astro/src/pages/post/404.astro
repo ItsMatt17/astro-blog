@@ -1,0 +1,24 @@
+---
+import Navbar from '../../components/Navbar.astro'
+import { Font } from 'astro:assets'
+
+---
+
+<html lang="en">
+  <head>
+    <Font cssVariable="--font-fraunces"/>
+    <Font cssVariable="--font-literata"/>
+    <Font cssVariable="--font-manrope"/>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not Found</title>
+  </head>
+  <body class='flex flex-col min-h-screen'>
+    <Navbar />
+
+    <main class="font-display items-center max-w-lg">
+      <h1>Page not Found</h1>
+      <h3>We couldn't find the page you were looking for</h3>
+    </main>
+  </body>
+</html

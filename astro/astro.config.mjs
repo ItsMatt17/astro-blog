@@ -1,7 +1,7 @@
 // @ts-check
 
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'astro/config'
+import { defineConfig, fontProviders } from 'astro/config'
 
 import sanity from '@sanity/astro'
 
@@ -17,5 +17,26 @@ export default defineConfig({
       dataset: 'production',
       useCdn: false,
     }),
+  ],
+
+  fonts: [
+    {
+      name: 'Fraunces',
+      cssVariable: '--font-fraunces',
+      provider: fontProviders.fontsource(),
+      weights: [400, 600],
+    },
+    {
+      name: 'Literata',
+      cssVariable: '--font-literata',
+      provider: fontProviders.fontsource(),
+      weights: [400],
+    },
+    {
+      name: 'Manrope',
+      cssVariable: '--font-manrope',
+      provider: fontProviders.fontsource(),
+      weights: [500],
+    },
   ],
 })

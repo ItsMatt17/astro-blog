@@ -1,0 +1,29 @@
+---
+
+import Navbar from '../components/Navbar.astro'
+import '../styles/global.css';
+import { Font } from 'astro:assets'
+const { title } = Astro.props;
+
+---
+
+<html lang="en">
+	<head>
+    <Font cssVariable="--font-fraunces"/>
+    <Font cssVariable="--font-literata"/>
+    <Font cssVariable="--font-manrope"/>
+		<meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
+		<!-- <link rel="icon" href="/favicon.ico" /> -->
+    <slot name="head"/>
+		<title>{title}</title>
+	</head>
+	<body class="font-body">
+    <div class="flex flex-col min-h-dvh ">
+      <Navbar />
+        <slot />
+    </div>
+	</body>
+</html>

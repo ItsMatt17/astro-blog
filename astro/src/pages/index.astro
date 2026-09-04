@@ -1,26 +1,32 @@
 ---
-import '../styles/global.css';
-// Component Imports
-import Button from '../components/Button.astro';
+import Layout from '../layouts/Layout.astro'
+import { sanityClient } from 'sanity:client';
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+const POST_QUERY = `
+  *[_type == "post"] | order(publishedAt desc){
+    "slug": slug.current,
+    title,
+    publishedAt,
+    body,
+} `
+async function fetchAllPosts(){
+  return await sanityClient.fetch(POST_QUERY)
+}
+
+const posts = await fetchAllPosts()
+
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
+<Layout title="Rutgers Progressives">
+<main class="flex flex-1 flex-col">
+  <div class="grid grid-cols-3">
+    {  posts.map((post) => (
+    <div>
+      <h3><a href=`post/${post.slug}`>{post.title}</a></h3>
+    </div>
 
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
-</html>
+    )) 
+  }
+  </div>
+</main>
+</Layout>
