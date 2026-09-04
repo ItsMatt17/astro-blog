@@ -8,13 +8,14 @@ export const postType = defineType({
     defineField({
       name: 'title',
       type: 'string',
-      validation: (rule) => rule.required(),
+      validation: (rule) => rule.required().max(80),
     }),
     defineField({
       name: 'slug',
       type: 'slug',
       options: { source: 'title' },
-      validation: (rule) => rule.required(),
+      description: 'Represents the unique URL location of the article www.example.com/post/<slug>',
+      validation: (rule) => rule.required().error('Slugs are required fields.'),
     }),
     defineField({
       name: 'publishedAt',
@@ -30,6 +31,7 @@ export const postType = defineType({
       name: 'body',
       type: 'array',
       of: [{ type: 'block' }],
+      validation: (rule) => rule.required().error('The body is a required field.')
     }),
   ],
 })
