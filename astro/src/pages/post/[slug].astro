@@ -1,8 +1,5 @@
 ---
-import Navbar from '../../components/Navbar.astro'
-import { Font } from 'astro:assets'
-import { PostLayout } from '../../layouts/PostLayout.astro'
-import '../../styles/global.css'
+import Layout from '../../layouts/Layout.astro'
 import { sanityClient } from 'sanity:client'
 import type { GetStaticPathsResult } from 'astro'
 import { PortableText } from 'astro-portabletext'
@@ -15,24 +12,30 @@ interface Post {
 }
 
 export async function getStaticPaths(): Promise<GetStaticPathsResult> {
-  // const posts = await sanityClient.fetch<Post[]>(
-  //   `*[_type == "post" && defined(slug)]{
-  //       "slug": slug.current,
-  //       title,
-  //       body,
-  //   }`)
+  const posts = await sanityClient.fetch<Post[]>(
+    `*[_type == "post" && defined(slug)]{
+        "slug": slug.current,
+        title,
+        body,
+    }`
+  )
 
-  // return posts.map(({slug, title, body}) => ( { params: {slug: slug }, props: { title, body }}))
-  return [{ params: { slug: 'meow' } }]
+  return posts.map(({ slug, title, body }) => ({
+    params: { slug: slug },
+    props: { title, body },
+  }))
+  // return [{ params: { slug: 'meow' } }]
 }
 
 const { title, body } = Astro.props
 ---
 
-<PostLayout title={title}>
-  <main>
-    <article class='flex flex-col mx-auto max-w-2xl w-full p-4'>
-      <header class='text-pretty font-display space-y-4'>
+<Layout title={title}>
+  <main class='flex flex-col flex-1'>
+    <article
+      class='wrap-anywhere text-wrap flex flex-col mx-auto max-w-2xl w-full p-4'
+    >
+      <header class='font-display space-y-4'>
         <h1 class='text-5xl'>{title}</h1>
         <time class='text-sm'>Posted on March 17, 2027.</time>
       </header>
@@ -42,4 +45,4 @@ const { title, body } = Astro.props
       </section>
     </article>
   </main>
-</PostLayout>
+</Layout>

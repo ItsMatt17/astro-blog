@@ -22,28 +22,28 @@ async function fetchAllPosts(): Promise<Post[]> {
   return await sanityClient.fetch<Post[]>(POST_QUERY)
 }
 
-// const posts = await fetchAllPosts()
-const posts = [
-  {
-    slug: 'jan26',
-    publishedAt: new Date(Date.now()).toString(),
-    title:
-      'meow meow meow fjdsklj djkfakfjdslfjaljsfjalkjflakfjalkjfadkljfladjfkaldsfjlkajsflkasdjflkalfkjdadlsjflaskjfljdalfkj ',
-    description: 'hi hajkdfj',
-  },
-  {
-    slug: 'jan26',
-    publishedAt: new Date(Date.now()).toString(),
-    title: 'hi hajkdfj',
-    description: 'hi hajkdfj',
-  },
-  {
-    slug: 'test',
-    publishedAt: new Date(Date.now()).toString(),
-    title: 'lore',
-    description: 'hi hajkdfj',
-  },
-]
+const posts = await fetchAllPosts()
+// const posts = [
+//   {
+//     slug: 'jan26',
+//     publishedAt: new Date(Date.now()).toString(),
+//     title:
+//       'meow meow meow fjdsklj djkfakfjdslfjaljsfjalkjflakfjalkjfadkljfladjfkaldsfjlkajsflkasdjflkalfkjdadlsjflaskjfljdalfkj ',
+//     description: 'hi hajkdfj',
+//   },
+//   {
+//     slug: 'jan26',
+//     publishedAt: new Date(Date.now()).toString(),
+//     title: 'hi hajkdfj',
+//     description: 'hi hajkdfj',
+//   },
+//   {
+//     slug: 'test',
+//     publishedAt: new Date(Date.now()).toString(),
+//     title: 'lore',
+//     description: 'hi hajkdfj',
+//   },
+// ]
 ---
 
 <Layout title='Rutgers progressives'>
@@ -57,11 +57,11 @@ const posts = [
               {formatDatetime(new Date(post.publishedAt))}
             </time>
             <a href={`post/${post.slug}`}>
-              <h3 class='text-wrap truncate font-display text-3xl '>
+              <h3 class='line-clamp-4 md:line-clamp-2 font-display text-3xl '>
                 {post.title}
               </h3>
             </a>
-            <p class='text-wrap truncate text-sm text-neutral-500'>
+            <p class='line-clamp-3 md:line-clamp-1 text-sm text-neutral-500'>
               {post.description}
             </p>
           </article>
