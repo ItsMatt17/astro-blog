@@ -11,6 +11,12 @@ export const postType = defineType({
       validation: (rule) => rule.required().max(80),
     }),
     defineField({
+      name: 'description',
+      type: 'string',
+      validation: (rule) => rule.required().max(80),
+      description: 'Will be rendered on the home page below the title of the article'
+    }),
+    defineField({
       name: 'slug',
       type: 'slug',
       options: { source: 'title' },
@@ -31,7 +37,7 @@ export const postType = defineType({
       name: 'body',
       type: 'array',
       of: [{ type: 'block' }],
-      validation: (rule) => rule.required().error('The body is a required field.')
+      validation: (rule) => rule.required().error('The body is a required field.'),
     }),
   ],
 })

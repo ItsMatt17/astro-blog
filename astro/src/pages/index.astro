@@ -1,32 +1,72 @@
 ---
+import { formatDatetime } from '../utils/time.ts'
 import Layout from '../layouts/Layout.astro'
-import { sanityClient } from 'sanity:client';
+import { sanityClient } from 'sanity:client'
+
+interface Post {
+  slug: string
+  title: string
+  publishedAt: string
+  description: string
+}
 
 const POST_QUERY = `
   *[_type == "post"] | order(publishedAt desc){
     "slug": slug.current,
     title,
     publishedAt,
-    body,
+    description,
+
 } `
-async function fetchAllPosts(){
-  return await sanityClient.fetch(POST_QUERY)
+async function fetchAllPosts(): Promise<Post[]> {
+  return await sanityClient.fetch<Post[]>(POST_QUERY)
 }
 
-const posts = await fetchAllPosts()
-
+// const posts = await fetchAllPosts()
+const posts = [
+  {
+    slug: 'jan26',
+    publishedAt: new Date(Date.now()).toString(),
+    title:
+      'meow meow meow fjdsklj djkfakfjdslfjaljsfjalkjflakfjalkjfadkljfladjfkaldsfjlkajsflkasdjflkalfkjdadlsjflaskjfljdalfkj ',
+    description: 'hi hajkdfj',
+  },
+  {
+    slug: 'jan26',
+    publishedAt: new Date(Date.now()).toString(),
+    title: 'hi hajkdfj',
+    description: 'hi hajkdfj',
+  },
+  {
+    slug: 'test',
+    publishedAt: new Date(Date.now()).toString(),
+    title: 'lore',
+    description: 'hi hajkdfj',
+  },
+]
 ---
 
-<Layout title="Rutgers Progressives">
-<main class="flex flex-1 flex-col">
-  <div class="grid grid-cols-3">
-    {  posts.map((post) => (
-    <div>
-      <h3><a href=`post/${post.slug}`>{post.title}</a></h3>
+<Layout title='Rutgers progressives'>
+  <main class='w-full flex-1 mx-auto max-w-2xl space-y-6 p-6'>
+    <h1 class='font-display text-5xl'>Blog</h1>
+    <div class='divide-y-2 divide-neutral-300 divide-solid'>
+      {
+        posts.map((post) => (
+          <article class='py-4'>
+            <time class='text-xs text-neutral-400' datetime={post.publishedAt}>
+              {formatDatetime(new Date(post.publishedAt))}
+            </time>
+            <a href={`post/${post.slug}`}>
+              <h3 class='text-wrap truncate font-display text-3xl '>
+                {post.title}
+              </h3>
+            </a>
+            <p class='text-wrap truncate text-sm text-neutral-500'>
+              {post.description}
+            </p>
+          </article>
+        ))
+      }
     </div>
-
-    )) 
-  }
-  </div>
-</main>
+  </main>
 </Layout>

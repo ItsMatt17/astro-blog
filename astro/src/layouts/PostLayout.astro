@@ -1,16 +1,16 @@
 ---
-import  Layout  from './Layout.astro'
-import  Navbar  from '../components/Navbar.astro'
+import Layout from './Layout.astro'
+import Navbar from '../components/Navbar.astro'
 
 const { title } = Astro.props
 ---
 
-
 <Layout title={title}>
-  <slot name="head" slot="head"/>
-    <div class="text-left text-pretty h-full flex flex-col gap-4">
-      <main>
-        <slot /> <!-- your content is injected here -->
-      </main>
-    </div>
+  <slot name='head' slot='head' />
+  <div class='text-left text-pretty h-full flex flex-col gap-4'>
+    <main>
+      <slot />
+      <!-- your content is injected here -->
+    </main>
+  </div>
 </Layout>

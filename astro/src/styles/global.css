@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @theme inline {
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -7,10 +7,6 @@
   --font-ui: var(--font-manrope), system-ui, sans-serif;
 }
 
-;
-
-@plugin "daisyui" {
-  themes: bumblebee --default
+@plugin 'daisyui' {
+  themes: bumblebee --default;
 }
-
-;
