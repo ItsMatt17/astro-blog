@@ -32,11 +32,20 @@ export const postType = defineType({
     defineField({
       name: 'image',
       type: 'image',
+      hidden: true
     }),
     defineField({
       name: 'body',
       type: 'array',
-      of: [{ type: 'block' }],
+      of: [{
+        type: 'block',
+        styles: [
+          { title: 'Heading 2', value: 'h2' },
+          { title: 'Heading 3', value: 'h3' },
+          { title: 'Heading 4', value: 'h4' },
+          { title: 'Quote', value: 'blockquote' },
+        ]
+      }],
       validation: (rule) => rule.required().error('The body is a required field.'),
     }),
   ],
