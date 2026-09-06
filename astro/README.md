@@ -1,4 +1,4 @@
-# Astro with Tailwind
+  https://github.com/ItsMatt17/astro-blog
 
 ```sh
 npm create astro@latest -- --template with-tailwindcss
