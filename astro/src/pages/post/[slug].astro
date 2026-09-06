@@ -1,15 +1,19 @@
 ---
+import { formatDatetime } from '../../utils/time'
 import Layout from '../../layouts/Layout.astro'
 import { sanityClient } from 'sanity:client'
 import type { GetStaticPathsResult } from 'astro'
 import { PortableText } from 'astro-portabletext'
+import type { PortableTextBlock } from 'sanity'
 
 interface Post {
-  publishedAt: Date
-  title: string
   slug: string
-  body: string
+  title: string
+  body: PortableTextBlock
+  publishedAt: string
 }
+
+type Props = Omit<Post, 'slug'>
 
 export async function getStaticPaths(): Promise<GetStaticPathsResult> {
   const posts = await sanityClient.fetch<Post[]>(
@@ -17,17 +21,18 @@ export async function getStaticPaths(): Promise<GetStaticPathsResult> {
         "slug": slug.current,
         title,
         body,
+        publishedAt,
     }`
   )
 
-  return posts.map(({ slug, title, body }) => ({
+  return posts.map(({ slug, title, body, publishedAt }) => ({
     params: { slug: slug },
-    props: { title, body },
+    props: { title, body, publishedAt },
   }))
   // return [{ params: { slug: 'meow' } }]
 }
 
-const { title, body } = Astro.props
+const { title, body, publishedAt } = Astro.props
 ---
 
 <Layout title={title}>
@@ -37,7 +42,9 @@ const { title, body } = Astro.props
     >
       <header class='font-display space-y-4'>
         <h1 class='text-5xl'>{title}</h1>
-        <time class='text-sm'>Posted on March 17, 2027.</time>
+        <time class='text-sm'
+          >{`Posted on ${formatDatetime(new Date(publishedAt))}.`}</time
+        >
       </header>
       <div class='divider'></div>
       <section class='font-body prose'>
