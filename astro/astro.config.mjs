@@ -4,12 +4,12 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
 
 import sanity from '@sanity/astro'
+import sitemap from '@astrojs/sitemap'
 
 // https://astro.build/config
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()],
-  },
+  vite: { plugins: [tailwindcss()] },
+  site: 'https://astro-blog.mattspycrafter.workers.dev',
 
   integrations: [
     sanity({
@@ -17,6 +17,7 @@ export default defineConfig({
       dataset: 'production',
       useCdn: false,
     }),
+    sitemap(),
   ],
 
   fonts: [
