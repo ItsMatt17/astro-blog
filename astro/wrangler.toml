@@ -1,5 +1,5 @@
-name = 'astro-blog'
-compatibility_date = '2026-09-08'
+name = 'scarlet-red'
+compatibility_date = '2026-11-29'
 
 [assets]
 directory = './dist'

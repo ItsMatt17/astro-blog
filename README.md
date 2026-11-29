@@ -1,4 +1,4 @@
-# Astro + Sanity Blog 
+# The Scarlet Red Newletter
 ---
 
 ## Planned
@@ -8,9 +8,9 @@
 - [ ] Custom author details (name, profile, etc)
 
 ### Misc
-- [ ] Astro sitemap plugin
-- [ ] Customized favicon
+- [x] Astro sitemap plugin
+- [x] Customized favicon
 
 ### Deployment
-- [ ] Deploy static site to Cloudflare Pages
-- [ ] Setup rebuild webhook on Sanity publish event
+- [x] Deploy static site to Cloudflare Pages
+- [x] Setup rebuild webhook on Sanity publish event
