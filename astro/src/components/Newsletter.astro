@@ -31,7 +31,7 @@ const posts = await fetchAllPosts()
         <time class='text-xs text-neutral-400' datetime={post.publishedAt}>
           {formatDatetime(new Date(post.publishedAt))}
         </time>
-        <a href={`post/${post.slug}`}>
+        <a href={`/post/${post.slug}`}>
           <h3 class='text-pretty text-ellipsis line-clamp-4 md:line-clamp-2 font-display text-3xl'>
             {post.title}
           </h3>
