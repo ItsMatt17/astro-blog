@@ -5,6 +5,10 @@
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-literata), Georgia, serif;
   --font-ui: var(--font-manrope), system-ui, sans-serif;
+  --color-primary: #efe0d8;
+  --color-secondary: #f2e6e0;
+  --color-scarlet: #5d1b0c;
+  --color-beige: #FFF1E4
 }
 
 @plugin 'daisyui' {

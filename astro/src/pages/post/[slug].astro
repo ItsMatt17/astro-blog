@@ -29,7 +29,6 @@ export async function getStaticPaths(): Promise<GetStaticPathsResult> {
     params: { slug: slug },
     props: { title, body, publishedAt },
   }))
-  // return [{ params: { slug: 'meow' } }]
 }
 
 const { title, body, publishedAt } = Astro.props
@@ -41,10 +40,10 @@ const { title, body, publishedAt } = Astro.props
       class='wrap-anywhere text-wrap flex flex-col mx-auto max-w-2xl w-full p-4'
     >
       <header class='font-display space-y-4'>
-        <h1 class='text-5xl'>{title}</h1>
-        <time class='text-sm'
-          >{`Posted on ${formatDatetime(new Date(publishedAt))}.`}</time
-        >
+        <h1 class='text-5xl text-scarlet'>{title}</h1>
+        <time class='text-sm text-neutral-400'>
+          {`Posted on ${formatDatetime(new Date(publishedAt))}.`}
+        </time>
       </header>
       <div class='divider'></div>
       <section class='font-body prose'>

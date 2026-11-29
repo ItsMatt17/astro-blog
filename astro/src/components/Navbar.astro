@@ -1,17 +1,28 @@
 ---
+// Note to self: why does line #7 need a div instead of just an a tag?
 
+import { Image } from 'astro:assets'
+import logo from '../images/scarlet-red-nobg.png'
 ---
 
-<nav class='navbar bg-base-100 shadow-sm'>
+<nav class='navbar bg-secondary shadow-sm'>
   <div class='flex-1'>
-    <a href='/' class='btn btn-ghost'>RUProg</a>
+    <div class='max-h-12 max-w-12'>
+      <a href='/' class='max-h-full max-w-full'>
+        <Image
+          src={logo}
+          class='h-auto w-full object-cover'
+          alt="The Scarlet Red's Logo"
+        />
+      </a>
+    </div>
   </div>
 
   <div class='navbar-end hidden sm:inline-flex'>
-    <ul class='menu menu-horizontal'>
-      <li><a>Newsletter</a></li>
-      <li><a>Links</a></li>
-      <li><a>About Us</a></li>
+    <ul class='font-bold text-md menu menu-horizontal'>
+      <li><a href='/newsletter'>Newsletter</a></li>
+      <li><a href='/links'>Links</a></li>
+      <li><a href='/about'>About Us</a></li>
     </ul>
   </div>
 
@@ -34,11 +45,11 @@
     </div>
     <ul
       tabindex='-1'
-      class='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow'
+      class='menu menu-sm dropdown-content bg-secondary rounded-box z-1 mt-3 w-52 p-2 shadow'
     >
-      <li class=''><a>Newsletter</a></li>
-      <li class=''><a>Links</a></li>
-      <li class=''><a>About Us</a></li>
+      <li><a href='/newsletter'>Newsletter</a></li>
+      <li><a href='/links'>Links</a></li>
+      <li><a href='/about'>About Us</a></li>
     </ul>
   </div>
 </nav>
