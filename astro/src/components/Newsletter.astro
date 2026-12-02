@@ -21,25 +21,29 @@ async function fetchAllPosts(): Promise<Post[]> {
   return await sanityClient.fetch<Post[]>(POST_QUERY)
 }
 
-const posts = await fetchAllPosts()
+const posts: Post[] = await fetchAllPosts()
 ---
 
 <div class='divide-y-2 divide-neutral-300 divide-solid'>
   {
-    posts.map((post) => (
-      <article class='py-4'>
-        <time class='text-xs text-neutral-400' datetime={post.publishedAt}>
-          {formatDatetime(new Date(post.publishedAt))}
-        </time>
-        <a href={`/post/${post.slug}`}>
-          <h3 class='text-pretty text-ellipsis line-clamp-4 md:line-clamp-2 font-display text-3xl'>
-            {post.title}
-          </h3>
-        </a>
-        <p class='text-pretty text-ellipsis line-clamp-3 md:line-clamp-1 text-sm text-neutral-500'>
-          {post.description}
-        </p>
-      </article>
-    ))
+    posts.length === 0 ? (
+      <h2 class='text-center text-lg font-bold'>There's no posts yet!</h2>
+    ) : (
+      posts.map((post) => (
+        <article class='py-4'>
+          <time class='text-xs text-neutral-400' datetime={post.publishedAt}>
+            {formatDatetime(new Date(post.publishedAt))}
+          </time>
+          <a href={`/post/${post.slug}`}>
+            <h3 class='text-pretty text-ellipsis line-clamp-4 md:line-clamp-2 font-display text-3xl'>
+              {post.title}
+            </h3>
+          </a>
+          <p class='text-pretty text-ellipsis line-clamp-3 md:line-clamp-1 text-sm text-neutral-500'>
+            {post.description}
+          </p>
+        </article>
+      ))
+    )
   }
 </div>
